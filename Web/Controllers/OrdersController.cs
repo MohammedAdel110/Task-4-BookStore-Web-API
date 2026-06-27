@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-[Route("api/[controller]")]
+[Route("api/v1/orders")]
 [ApiController]
 [Authorize]
 public class OrdersController : ControllerBase
@@ -13,7 +13,7 @@ public class OrdersController : ControllerBase
     private readonly IOrderService _orderService;
     public OrdersController(IOrderService orderService) => _orderService = orderService;
 
-    [HttpPost]
+    [HttpPost("checkout")]
     public async Task<ActionResult<OrderResponse>> PlaceOrder(PlaceOrderRequest request)
     {
         var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
@@ -21,14 +21,14 @@ public class OrdersController : ControllerBase
         return Ok(order);
     }
 
-    [HttpGet("my-orders")]
+    [HttpGet("me")]
     public async Task<ActionResult<List<OrderResponse>>> GetMyOrders()
     {
         var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         return Ok(await _orderService.GetUserOrdersAsync(userId));
     }
 
-    [HttpGet]
+    [HttpGet("all")]
     [Authorize(Roles = "Admin")]
     public async Task<ActionResult<List<OrderResponse>>> GetAllOrders()
     {

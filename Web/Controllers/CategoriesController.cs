@@ -4,7 +4,7 @@ using BookStoreAPI.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-[Route("api/[controller]")]
+[Route("api/v1/categories")]
 [ApiController]
 public class CategoriesController : ControllerBase
 {
